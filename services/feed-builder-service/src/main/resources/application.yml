@@ -1,0 +1,18 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: feed-builder-service
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+
+app:
+  ranking-service-url: ${RANKING_SERVICE_URL:http://localhost:8090}
+  follow-service-url: ${FOLLOW_SERVICE_URL:http://localhost:8083}
