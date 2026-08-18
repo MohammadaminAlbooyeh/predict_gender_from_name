@@ -1,5 +1,6 @@
 package com.pfe.publisher.service;
 
+import java.time.Duration;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +18,6 @@ public class FeedCacheWriter {
         String score = String.valueOf(System.currentTimeMillis());
         redisTemplate.opsForZSet().add(key, String.valueOf(postId), Double.parseDouble(score));
         redisTemplate.opsForZSet().removeRangeByScore(key, 0, Double.NEGATIVE_INFINITY);
-        redisTemplate.expire(key, FEED_TTL_SECONDS);
+        redisTemplate.expire(key, Duration.ofSeconds(FEED_TTL_SECONDS));
     }
 }

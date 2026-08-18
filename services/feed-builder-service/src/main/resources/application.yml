@@ -16,3 +16,4 @@ spring:
 app:
   ranking-service-url: ${RANKING_SERVICE_URL:http://localhost:8090}
   follow-service-url: ${FOLLOW_SERVICE_URL:http://localhost:8083}
+  post-service-url: ${POST_SERVICE_URL:http://localhost:8082}

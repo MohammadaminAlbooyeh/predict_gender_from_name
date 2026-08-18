@@ -1,9 +1,9 @@
 package com.pfe.builder.client;
 
 import com.pfe.builder.model.dto.FeedItemDTO;
-import com.fasterxml.jackson.core.type.TypeReference;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -21,6 +21,6 @@ public class RankingServiceClient {
                 .get()
                 .uri("/rank?userId={userId}&postIds={postIds}", userId, idsParam)
                 .retrieve()
-                .body(new TypeReference<List<FeedItemDTO>>() {});
+                .body(new ParameterizedTypeReference<List<FeedItemDTO>>() {});
     }
 }
